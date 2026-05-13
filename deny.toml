@@ -19,7 +19,6 @@ ignore = [
 [licenses]
 allow = [
     "EUPL-1.2",
-    "MIT",
 ]
 confidence-threshold = 1.0
 exceptions = [
