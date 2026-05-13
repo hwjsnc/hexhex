@@ -16,6 +16,7 @@ use super::{FromHexError, FromHexErrorKind};
 /// let input = b"0x1234"; // or b"1234"
 /// let mut output = [0u8; 4];
 /// assert_eq!(decode_ascii_to_buf(input, &mut output).unwrap(), &[0x12, 0x34]);
+/// assert_eq!(output, [0x12, 0x34, 0, 0]); // the rest of the buffer is unchanged
 /// ```
 pub fn decode_ascii_to_buf<'a>(
     hex: &[u8],
@@ -70,7 +71,7 @@ pub fn decode_ascii_to_buf_exact(hex: &[u8], dst: &mut [u8]) -> Result<(), FromH
 /// let input = "1234"; // or "0x1234"
 /// let mut output = [0u8; 4];
 /// assert_eq!(decode_to_buf(input, &mut output).unwrap(), &[0x12, 0x34]);
-/// assert_eq!(output, [0x12, 0x34, 0, 0]);
+/// assert_eq!(output, [0x12, 0x34, 0, 0]); // the rest of the buffer is unchanged
 /// ```
 pub fn decode_to_buf<'a>(hex: &str, dst: &'a mut [u8]) -> Result<&'a mut [u8], FromHexError> {
     decode_str_to_buf_internal(hex, dst)

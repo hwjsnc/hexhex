@@ -13,6 +13,17 @@ pub enum FromHexErrorKind {
     OutputBufferTooShort,
 }
 
+impl FromHexError {
+    /// The position in the input string where the error occurred
+    pub fn position(&self) -> usize {
+        self.position
+    }
+
+    pub fn kind(&self) -> FromHexErrorKind {
+        self.kind
+    }
+}
+
 mod common;
 
 pub mod buf;

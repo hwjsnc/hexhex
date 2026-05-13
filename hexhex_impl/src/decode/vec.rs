@@ -3,12 +3,13 @@ use crate::decode::buf::{decode_ascii_to_buf_exact, decode_to_buf_exact};
 use crate::decode::common::{has_0x_prefix, has_0x_prefix_ascii};
 
 use std::vec;
+use std::vec::Vec;
 
 /// Decode a hex string.
 ///
 /// Accepts lowercase, uppercase, and mixedcase hex digits a-f.
 /// Strips leading `0x` prefix if present.
-pub fn decode(hex: &str) -> Result<std::vec::Vec<u8>, FromHexError> {
+pub fn decode(hex: &str) -> Result<Vec<u8>, FromHexError> {
     let expected_len = if has_0x_prefix(hex) {
         (hex.len() - 2) / 2
     } else {
@@ -23,7 +24,7 @@ pub fn decode(hex: &str) -> Result<std::vec::Vec<u8>, FromHexError> {
 ///
 /// Accepts lowercase, uppercase, and mixedcase hex digits a-f.
 /// Strips leading `0x` prefix if present.
-pub fn decode_ascii(hex: &[u8]) -> Result<std::vec::Vec<u8>, FromHexError> {
+pub fn decode_ascii(hex: &[u8]) -> Result<Vec<u8>, FromHexError> {
     let expected_len = if has_0x_prefix_ascii(hex) {
         (hex.len() - 2) / 2
     } else {
