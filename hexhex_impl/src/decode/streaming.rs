@@ -9,6 +9,7 @@ use super::{FromHexError, FromHexErrorKind};
 /// The intended use is to take in either:
 /// - a `str.char_indices()` iterator, or
 /// - an `byte_slice.iter().copied().enumerate()` iterator
+///
 /// and decode it one byte at a time via the `FallibleIterator` interface.
 ///
 /// You should probably not use this.
