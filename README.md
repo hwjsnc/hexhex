@@ -54,10 +54,15 @@ assert_eq!(bytes, &[0xc0, 0xff, 0xee]);
 
 ## License
 
-Licensed under the EUPL-1.2-or-later
+Licensed under the EUPL version 1.2.
 
 ## Contributing
 
 [Bug reports](https://github.com/hwjsnc/hexhex/issues) are very much appreciated.
 Feel free to request features, but no promises.
 I do not intend to accept third-party patches at this time.
+
+## Changelog
+
+- 1.1.2: Updated rust edition and dev dependencies, cleaned up the implementation. No functional changes.
+- 1.1.1: I don't remember what changed before this version tbh.
