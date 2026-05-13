@@ -8,11 +8,8 @@ license = "EUPL-1.2"
 
 [features]
 default = []
-std = ["fallible-iterator/std"]
+std = []
 proptest = ["std"]
-
-[dependencies]
-fallible-iterator = { version = "0.2.0", default-features = false }
 
 [dev-dependencies]
 proptest = "1.1.0"

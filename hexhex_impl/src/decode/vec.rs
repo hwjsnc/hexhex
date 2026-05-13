@@ -1,6 +1,6 @@
+use crate::decode::FromHexError;
 use crate::decode::buf::{decode_ascii_to_buf_exact, decode_to_buf_exact};
 use crate::decode::common::{has_0x_prefix, has_0x_prefix_ascii};
-use crate::decode::FromHexError;
 
 use std::vec;
 

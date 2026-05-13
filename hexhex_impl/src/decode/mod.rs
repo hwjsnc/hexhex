@@ -15,11 +15,7 @@ pub enum FromHexErrorKind {
 
 mod common;
 
-//pub mod generic;
 pub mod buf;
-pub mod streaming;
 
 #[cfg(feature = "std")]
 pub mod vec;
-//#[cfg(feature = "std")]
-//pub mod write;

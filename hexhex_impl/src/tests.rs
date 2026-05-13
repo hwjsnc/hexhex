@@ -101,14 +101,14 @@ fn hex_with_options() {
 #[test]
 fn decode_ascii_to_buf_empty() {
     let mut buf = [0xFFu8; 4];
-    assert_eq!(decode_ascii_to_buf(b"", &mut buf).unwrap(), 0);
+    assert_eq!(decode_ascii_to_buf(b"", &mut buf).unwrap(), b"");
     assert_eq!(buf, [0xFFu8; 4]);
 }
 
 #[test]
 fn decode_ascii_to_buf_empty_with_prefix() {
     let mut buf = [0xFFu8; 4];
-    assert_eq!(decode_ascii_to_buf(b"0x", &mut buf).unwrap(), 0);
+    assert_eq!(decode_ascii_to_buf(b"0x", &mut buf).unwrap(), b"");
     assert_eq!(buf, [0xFFu8; 4]);
 }
 
@@ -121,21 +121,30 @@ fn decode_ascii_to_buf_odd() {
 #[test]
 fn decode_ascii_to_buf_1() {
     let mut buf = [0xFFu8; 4];
-    assert_eq!(decode_ascii_to_buf(b"ab0110", &mut buf).unwrap(), 3);
+    assert_eq!(
+        decode_ascii_to_buf(b"ab0110", &mut buf).unwrap(),
+        &[0xab, 0x01, 0x10]
+    );
     assert_eq!(buf, [0xab, 0x01, 0x10, 0xFF]);
 }
 
 #[test]
 fn decode_ascii_to_buf_2() {
     let mut buf = [0xffu8; 4];
-    assert_eq!(decode_ascii_to_buf(b"0xAb0110", &mut buf).unwrap(), 3);
+    assert_eq!(
+        decode_ascii_to_buf(b"0xAb0110", &mut buf).unwrap(),
+        &[0xab, 0x01, 0x10]
+    );
     assert_eq!(buf, [0xab, 0x01, 0x10, 0xff]);
 }
 
 #[test]
 fn decode_ascii_to_buf_3() {
     let mut buf = [0u8; 4];
-    assert_eq!(decode_ascii_to_buf(b"0xAb01105c", &mut buf).unwrap(), 4);
+    assert_eq!(
+        decode_ascii_to_buf(b"0xAb01105c", &mut buf).unwrap(),
+        &[0xab, 0x01, 0x10, 0x5c]
+    );
     assert_eq!(buf, [0xab, 0x01, 0x10, 0x5c]);
 }
 
@@ -154,14 +163,14 @@ fn decode_ascii_to_buf_double_prefix() {
 #[test]
 fn decode_to_buf_empty() {
     let mut buf = [0xFFu8; 4];
-    assert_eq!(decode_ascii_to_buf(b"", &mut buf).unwrap(), 0);
+    assert_eq!(decode_ascii_to_buf(b"", &mut buf).unwrap(), b"");
     assert_eq!(buf, [0xFFu8; 4]);
 }
 
 #[test]
 fn decode_to_buf_empty_with_prefix() {
     let mut buf = [0xFFu8; 4];
-    assert_eq!(decode_ascii_to_buf(b"0x", &mut buf).unwrap(), 0);
+    assert_eq!(decode_ascii_to_buf(b"0x", &mut buf).unwrap(), b"");
     assert_eq!(buf, [0xFFu8; 4]);
 }
 
@@ -174,21 +183,30 @@ fn decode_to_buf_odd() {
 #[test]
 fn decode_to_buf_1() {
     let mut buf = [0xFFu8; 4];
-    assert_eq!(decode_to_buf("ab0110", &mut buf).unwrap(), 3);
+    assert_eq!(
+        decode_to_buf("ab0110", &mut buf).unwrap(),
+        &[0xab, 0x01, 0x10]
+    );
     assert_eq!(buf, [0xab, 0x01, 0x10, 0xFF]);
 }
 
 #[test]
 fn decode_to_buf_2() {
     let mut buf = [0xffu8; 4];
-    assert_eq!(decode_to_buf("0xAb0110", &mut buf).unwrap(), 3);
+    assert_eq!(
+        decode_to_buf("0xAb0110", &mut buf).unwrap(),
+        &[0xab, 0x01, 0x10]
+    );
     assert_eq!(buf, [0xab, 0x01, 0x10, 0xff]);
 }
 
 #[test]
 fn decode_to_buf_3() {
     let mut buf = [0u8; 4];
-    assert_eq!(decode_to_buf("0xAb01105c", &mut buf).unwrap(), 4);
+    assert_eq!(
+        decode_to_buf("0xAb01105c", &mut buf).unwrap(),
+        &[0xab, 0x01, 0x10, 0x5c]
+    );
     assert_eq!(buf, [0xab, 0x01, 0x10, 0x5c]);
 }
 
@@ -425,7 +443,7 @@ mod property_tests {
             _ = decode_to_buf_exact(&s, &mut buf3);
             _ = decode_to_buf_exact(&s, &mut buf4);
 
-            _ = decode(&s);
+             decode(&s);
         }
     }
 
