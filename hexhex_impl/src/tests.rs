@@ -416,7 +416,7 @@ mod property_tests {
             _ = decode_to_buf_exact(&s, &mut buf3);
             _ = decode_to_buf_exact(&s, &mut buf4);
 
-             decode(&s);
+             _ = decode(&s);
         }
     }
 
