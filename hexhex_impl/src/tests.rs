@@ -67,10 +67,7 @@ fn hex_with_options() {
     assert_eq!(hex.with_case(Case::Upper).to_string(), "010A4BB500FFB20442");
     assert_eq!(hex.with_prefix(false).to_string(), "010a4bb500ffb20442");
     assert_eq!(hex.with_prefix(true).to_string(), "0x010a4bb500ffb20442");
-    assert_eq!(
-        hex.with_case(Case::Upper).with_prefix(true).to_string(),
-        "0x010A4BB500FFB20442"
-    );
+    assert_eq!(hex.with_case(Case::Upper).with_prefix(true).to_string(), "0x010A4BB500FFB20442");
     assert_eq!(
         hex.with_options(DisplayOptions {
             with_prefix: true,
@@ -121,30 +118,21 @@ fn decode_ascii_to_buf_odd() {
 #[test]
 fn decode_ascii_to_buf_1() {
     let mut buf = [0xFFu8; 4];
-    assert_eq!(
-        decode_ascii_to_buf(b"ab0110", &mut buf).unwrap(),
-        &[0xab, 0x01, 0x10]
-    );
+    assert_eq!(decode_ascii_to_buf(b"ab0110", &mut buf).unwrap(), &[0xab, 0x01, 0x10]);
     assert_eq!(buf, [0xab, 0x01, 0x10, 0xFF]);
 }
 
 #[test]
 fn decode_ascii_to_buf_2() {
     let mut buf = [0xffu8; 4];
-    assert_eq!(
-        decode_ascii_to_buf(b"0xAb0110", &mut buf).unwrap(),
-        &[0xab, 0x01, 0x10]
-    );
+    assert_eq!(decode_ascii_to_buf(b"0xAb0110", &mut buf).unwrap(), &[0xab, 0x01, 0x10]);
     assert_eq!(buf, [0xab, 0x01, 0x10, 0xff]);
 }
 
 #[test]
 fn decode_ascii_to_buf_3() {
     let mut buf = [0u8; 4];
-    assert_eq!(
-        decode_ascii_to_buf(b"0xAb01105c", &mut buf).unwrap(),
-        &[0xab, 0x01, 0x10, 0x5c]
-    );
+    assert_eq!(decode_ascii_to_buf(b"0xAb01105c", &mut buf).unwrap(), &[0xab, 0x01, 0x10, 0x5c]);
     assert_eq!(buf, [0xab, 0x01, 0x10, 0x5c]);
 }
 
@@ -183,30 +171,21 @@ fn decode_to_buf_odd() {
 #[test]
 fn decode_to_buf_1() {
     let mut buf = [0xFFu8; 4];
-    assert_eq!(
-        decode_to_buf("ab0110", &mut buf).unwrap(),
-        &[0xab, 0x01, 0x10]
-    );
+    assert_eq!(decode_to_buf("ab0110", &mut buf).unwrap(), &[0xab, 0x01, 0x10]);
     assert_eq!(buf, [0xab, 0x01, 0x10, 0xFF]);
 }
 
 #[test]
 fn decode_to_buf_2() {
     let mut buf = [0xffu8; 4];
-    assert_eq!(
-        decode_to_buf("0xAb0110", &mut buf).unwrap(),
-        &[0xab, 0x01, 0x10]
-    );
+    assert_eq!(decode_to_buf("0xAb0110", &mut buf).unwrap(), &[0xab, 0x01, 0x10]);
     assert_eq!(buf, [0xab, 0x01, 0x10, 0xff]);
 }
 
 #[test]
 fn decode_to_buf_3() {
     let mut buf = [0u8; 4];
-    assert_eq!(
-        decode_to_buf("0xAb01105c", &mut buf).unwrap(),
-        &[0xab, 0x01, 0x10, 0x5c]
-    );
+    assert_eq!(decode_to_buf("0xAb01105c", &mut buf).unwrap(), &[0xab, 0x01, 0x10, 0x5c]);
     assert_eq!(buf, [0xab, 0x01, 0x10, 0x5c]);
 }
 
@@ -355,10 +334,7 @@ fn decode_ascii_1() {
 #[cfg(feature = "std")]
 #[test]
 fn decode_ascii_2() {
-    assert_eq!(
-        decode_ascii(b"a92e1000f1").unwrap(),
-        vec![0xa9, 0x2e, 0x10, 0x00, 0xf1]
-    );
+    assert_eq!(decode_ascii(b"a92e1000f1").unwrap(), vec![0xa9, 0x2e, 0x10, 0x00, 0xf1]);
 }
 
 #[cfg(feature = "std")]
@@ -394,10 +370,7 @@ fn decode_1() {
 #[cfg(feature = "std")]
 #[test]
 fn decode_2() {
-    assert_eq!(
-        decode("a92e1000f1").unwrap(),
-        vec![0xa9, 0x2e, 0x10, 0x00, 0xf1]
-    );
+    assert_eq!(decode("a92e1000f1").unwrap(), vec![0xa9, 0x2e, 0x10, 0x00, 0xf1]);
 }
 
 #[cfg(feature = "std")]

@@ -14,9 +14,7 @@ mod encode;
 mod tests;
 
 pub use decode::FromHexError;
-pub use decode::buf::{
-    decode_ascii_to_buf, decode_ascii_to_buf_exact, decode_to_buf, decode_to_buf_exact,
-};
+pub use decode::buf::{decode_ascii_to_buf, decode_ascii_to_buf_exact, decode_to_buf, decode_to_buf_exact};
 
 #[cfg(feature = "std")]
 pub use decode::vec::{decode, decode_ascii};

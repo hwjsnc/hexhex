@@ -10,11 +10,7 @@ use std::vec::Vec;
 /// Accepts lowercase, uppercase, and mixedcase hex digits a-f.
 /// Strips leading `0x` prefix if present.
 pub fn decode(hex: &str) -> Result<Vec<u8>, FromHexError> {
-    let expected_len = if has_0x_prefix(hex) {
-        (hex.len() - 2) / 2
-    } else {
-        hex.len() / 2
-    };
+    let expected_len = if has_0x_prefix(hex) { (hex.len() - 2) / 2 } else { hex.len() / 2 };
     let mut vec = vec![0u8; expected_len];
     decode_to_buf_exact(hex, &mut vec)?;
     Ok(vec)
@@ -25,11 +21,7 @@ pub fn decode(hex: &str) -> Result<Vec<u8>, FromHexError> {
 /// Accepts lowercase, uppercase, and mixedcase hex digits a-f.
 /// Strips leading `0x` prefix if present.
 pub fn decode_ascii(hex: &[u8]) -> Result<Vec<u8>, FromHexError> {
-    let expected_len = if has_0x_prefix_ascii(hex) {
-        (hex.len() - 2) / 2
-    } else {
-        hex.len() / 2
-    };
+    let expected_len = if has_0x_prefix_ascii(hex) { (hex.len() - 2) / 2 } else { hex.len() / 2 };
     let mut vec = vec![0u8; expected_len];
     decode_ascii_to_buf_exact(hex, &mut vec)?;
     Ok(vec)

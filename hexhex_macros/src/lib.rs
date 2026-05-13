@@ -47,9 +47,7 @@ pub fn hex_literal(input: TokenStream) -> TokenStream {
             if let Some(tree) = iter.next() {
                 return_compile_error!("unexpected argument {tree}");
             }
-            [TokenTree::from(Literal::byte_string(&bytes))]
-                .into_iter()
-                .collect()
+            [TokenTree::from(Literal::byte_string(&bytes))].into_iter().collect()
         }
         None => return_compile_error!("expected a string or bytestring"),
         _ => return_compile_error!("unexpected argument"),
@@ -70,9 +68,7 @@ fn compile_error(msg: &str) -> TokenStream {
         TokenTree::Punct(Punct::new('!', Spacing::Alone)),
         TokenTree::Group(Group::new(
             Delimiter::Parenthesis,
-            [TokenTree::Literal(Literal::string(msg))]
-                .into_iter()
-                .collect(),
+            [TokenTree::Literal(Literal::string(msg))].into_iter().collect(),
         )),
     ]
     .into_iter()

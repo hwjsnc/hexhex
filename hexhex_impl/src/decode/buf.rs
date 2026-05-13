@@ -18,10 +18,7 @@ use super::{FromHexError, FromHexErrorKind};
 /// assert_eq!(decode_ascii_to_buf(input, &mut output).unwrap(), &[0x12, 0x34]);
 /// assert_eq!(output, [0x12, 0x34, 0, 0]); // the rest of the buffer is unchanged
 /// ```
-pub fn decode_ascii_to_buf<'a>(
-    hex: &[u8],
-    dst: &'a mut [u8],
-) -> Result<&'a mut [u8], FromHexError> {
+pub fn decode_ascii_to_buf<'a>(hex: &[u8], dst: &'a mut [u8]) -> Result<&'a mut [u8], FromHexError> {
     decode_bytes_to_buf_internal(hex, dst)
 }
 

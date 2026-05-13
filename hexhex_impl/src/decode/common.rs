@@ -13,11 +13,7 @@ impl core::fmt::Display for FromHexErrorKind {
 
 impl core::fmt::Display for FromHexError {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        write!(
-            f,
-            "error converting from hex: {} at position {}",
-            self.kind, self.position
-        )
+        write!(f, "error converting from hex: {} at position {}", self.kind, self.position)
     }
 }
 
@@ -49,10 +45,7 @@ fn get_hex_value_from_char(c: char, position: usize) -> Result<u8, FromHexError>
     }
 }
 
-fn decode_bytes_to_buf_internal_no_prefix<'a>(
-    hex: &[u8],
-    dst: &'a mut [u8],
-) -> Result<&'a mut [u8], FromHexError> {
+fn decode_bytes_to_buf_internal_no_prefix<'a>(hex: &[u8], dst: &'a mut [u8]) -> Result<&'a mut [u8], FromHexError> {
     let mut written = 0;
     let mut position: usize = 0;
     loop {
@@ -83,10 +76,7 @@ fn decode_bytes_to_buf_internal_no_prefix<'a>(
     Ok(&mut dst[..written])
 }
 
-fn decode_str_to_buf_internal_no_prefix<'a>(
-    hex: &str,
-    dst: &'a mut [u8],
-) -> Result<&'a mut [u8], FromHexError> {
+fn decode_str_to_buf_internal_no_prefix<'a>(hex: &str, dst: &'a mut [u8]) -> Result<&'a mut [u8], FromHexError> {
     let mut written = 0;
     let mut chars = hex.char_indices();
     loop {
@@ -115,32 +105,20 @@ fn decode_str_to_buf_internal_no_prefix<'a>(
     Ok(&mut dst[..written])
 }
 
-pub fn decode_bytes_to_buf_internal<'a>(
-    hex: &[u8],
-    dst: &'a mut [u8],
-) -> Result<&'a mut [u8], FromHexError> {
+pub fn decode_bytes_to_buf_internal<'a>(hex: &[u8], dst: &'a mut [u8]) -> Result<&'a mut [u8], FromHexError> {
     match hex.strip_prefix(b"0x") {
-        Some(suffix) => decode_bytes_to_buf_internal_no_prefix(suffix, dst).map_err(
-            |FromHexError { position, kind }| FromHexError {
-                position: position + 2,
-                kind,
-            },
-        ),
+        Some(suffix) => {
+            decode_bytes_to_buf_internal_no_prefix(suffix, dst).map_err(|FromHexError { position, kind }| FromHexError { position: position + 2, kind })
+        }
         None => decode_bytes_to_buf_internal_no_prefix(hex, dst),
     }
 }
 
-pub fn decode_str_to_buf_internal<'a>(
-    hex: &str,
-    dst: &'a mut [u8],
-) -> Result<&'a mut [u8], FromHexError> {
+pub fn decode_str_to_buf_internal<'a>(hex: &str, dst: &'a mut [u8]) -> Result<&'a mut [u8], FromHexError> {
     match hex.strip_prefix("0x") {
-        Some(suffix) => decode_str_to_buf_internal_no_prefix(suffix, dst).map_err(
-            |FromHexError { position, kind }| FromHexError {
-                position: position + 2,
-                kind,
-            },
-        ),
+        Some(suffix) => {
+            decode_str_to_buf_internal_no_prefix(suffix, dst).map_err(|FromHexError { position, kind }| FromHexError { position: position + 2, kind })
+        }
         None => decode_str_to_buf_internal_no_prefix(hex, dst),
     }
 }

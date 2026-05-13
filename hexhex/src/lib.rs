@@ -110,11 +110,10 @@ match x {
 */
 
 #![forbid(unsafe_code)]
+#![forbid(missing_docs)]
 
 #[cfg(feature = "std")]
 pub use hexhex_impl::{decode, decode_ascii};
-pub use hexhex_impl::{
-    decode_ascii_to_buf, decode_ascii_to_buf_exact, decode_to_buf, decode_to_buf_exact, hex, Case,
-    FromHexError, Hex,
-};
+
+pub use hexhex_impl::{Case, FromHexError, Hex, decode_ascii_to_buf, decode_ascii_to_buf_exact, decode_to_buf, decode_to_buf_exact, hex};
 pub use hexhex_macros::*;
