@@ -64,5 +64,11 @@ I do not intend to accept third-party patches at this time.
 
 ## Changelog
 
-- 1.1.2: Updated rust edition and dev dependencies, cleaned up the implementation. No functional changes.
+- 2.0.0:
+  - Breaking:
+    - `decode_ascii_to_buf` and `decode_to_buf` now return `&mut [u8]` on success instead of the length of the decoded output.
+  - Non-breaking:
+    - Updated rust edition and dev dependencies.
+    - Cleaned up the implementation.
+    - Removed dependencies.
 - 1.1.1: I don't remember what changed before this version tbh.
